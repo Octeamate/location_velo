@@ -1,3 +1,4 @@
+-- Active: 1772526259666@@127.0.0.1@3306@reservation_velo
 CREATE DATABASE IF NOT EXISTS reservation_velo;
 USE reservation_velo;
 

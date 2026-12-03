@@ -1,11 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
-</html>
+<?php
+require_once __DIR__ . "/../vendor/autoload.php";
+
+
+
+$action = $_GET['action'] ?? 'index';
+
+
+match ($action) {
+    'index' => $controller->index(),
+    'create' => $controller->create(),
+    'edit' => $controller->edit(),
+    'delete' => $controller->delete(),
+    'categories' => $categorie->showCategories(),
+    'createCategorie' => $categorie->createCategorie(),
+    default => $controller->index()
+};
