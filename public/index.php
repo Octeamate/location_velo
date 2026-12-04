@@ -2,6 +2,8 @@
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Controllers\HomeController;
+
 function page404(): void
 {
     http_response_code(404);
@@ -10,8 +12,10 @@ function page404(): void
 
 $page = $_GET['page'] ?? 'index';
 
+$homeController = new HomeController();
+
 match ($page) {
-    'index' => print 'Bienvenue sur notre application de location de vélos !',
+    'index' => $homeController->index(),
     'test' => print 'La deuxième route fonctionne !',
     default => page404()
 };
