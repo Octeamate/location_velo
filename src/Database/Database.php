@@ -1,8 +1,8 @@
 <?php
 
 namespace App\Database;
-
 use PDO;
+require_once __DIR__ . "/../../config/config.php";
 
 
 class Database
@@ -12,12 +12,12 @@ class Database
 
     private function __construct()
     {
-        $host = "localhost";
-        $dbname = "cours_mvc";
-        $user = "root";
-        $pass = "root";
-        $charset = "utf8";
-        $port = 3306;
+        $host = DB_HOST;
+        $dbname = DB_NAME;
+        $user = DB_USER;
+        $pass = DB_PASS;
+        $charset = DB_CHARSET;
+        $port = DB_PORT;
 
         $dsn = "mysql:host=$host;dbname=$dbname;charset=$charset;port=$port";
         $this->connexion = new PDO($dsn, $user, $pass,[
