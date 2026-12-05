@@ -2,6 +2,8 @@
 CREATE DATABASE IF NOT EXISTS reservation_velo;
 USE reservation_velo;
 
+DROP DATABASE reservation_velo;
+
 CREATE TABLE `users`(
    `user_id` INT AUTO_INCREMENT,
    `firstname` VARCHAR(255) NOT NULL,

@@ -4,63 +4,55 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-class Bikes {
-    private ?int $id;
-    private int $registration_number;
-    private string $availability;
-    private string $photo;
+class Bikes
+{
+    private ?int $bike_id = null;
+    private string $registration_number;
+    private bool $availability;
+    private ?string $photo = null;
 
-
-
-    public function getId()
+    public function getBikeId(): ?int
     {
-        return $this->id;
+        return $this->bike_id;
     }
 
-
-    public function setId($id)
+    public function setBikeId(?int $bike_id): self
     {
-        $this->id = $id;
+        $this->bike_id = $bike_id;
 
         return $this;
     }
 
-
-    public function getRegistration_number()
+    public function getRegistrationNumber(): string
     {
         return $this->registration_number;
     }
 
-
-    public function setRegistration_number($registration_number)
+    public function setRegistrationNumber(string $registration_number): self
     {
         $this->registration_number = $registration_number;
 
         return $this;
     }
 
-
-    public function getAvailability()
+    public function getAvailability(): bool
     {
         return $this->availability;
     }
 
-
-    public function setAvailability($availability)
+    public function setAvailability(bool $availability): self
     {
         $this->availability = $availability;
 
         return $this;
     }
 
-
-    public function getPhoto()
+    public function getPhoto(): ?string
     {
         return $this->photo;
     }
 
-
-    public function setPhoto($photo)
+    public function setPhoto(?string $photo): self
     {
         $this->photo = $photo;
 
