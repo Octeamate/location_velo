@@ -4,6 +4,8 @@ USE reservation_velo;
 
 DROP DATABASE reservation_velo;
 
+-- user Jean Dupont; Login = 123456; Mot de passe : test123;
+
 CREATE TABLE `users`(
    `user_id` INT AUTO_INCREMENT,
    `firstname` VARCHAR(255) NOT NULL,

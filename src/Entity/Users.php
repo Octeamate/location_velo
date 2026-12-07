@@ -5,36 +5,36 @@ declare(strict_types=1);
 namespace App\Entity;
 
 class Users{
-    private ?int $id;
+    private ?int $user_id = null;
     private string $firstname;
     private string $lastname;
-    private string $login;
+    private int $login;
     private string $password;
 
 
 
 
-    public function getId()
+    public function getUserId(): ?int
     {
-        return $this->id;
+        return $this->user_id;
     }
 
 
-    public function setId($id)
+    public function setUserId(?int $user_id): self
     {
-        $this->id = $id;
+        $this->user_id = $user_id;
 
         return $this;
     }
 
 
-    public function getFirstname()
+    public function getFirstname(): string
     {
         return $this->firstname;
     }
 
 
-    public function setFirstname($firstname)
+    public function setFirstname(string $firstname): self
     {
         $this->firstname = $firstname;
 
@@ -42,13 +42,13 @@ class Users{
     }
 
 
-    public function getLastname()
+    public function getLastname(): string
     {
         return $this->lastname;
     }
 
 
-    public function setLastname($lastname)
+    public function setLastname(string $lastname): self
     {
         $this->lastname = $lastname;
 
@@ -56,13 +56,13 @@ class Users{
     }
 
 
-    public function getLogin()
+    public function getLogin(): int
     {
         return $this->login;
     }
 
 
-    public function setLogin($login)
+    public function setLogin(int $login): self
     {
         $this->login = $login;
 
@@ -70,13 +70,13 @@ class Users{
     }
 
 
-    public function getPassword()
+    public function getPassword(): string
     {
         return $this->password;
     }
 
 
-    public function setPassword($password)
+    public function setPassword(string $password): self
     {
         $this->password = $password;
 
