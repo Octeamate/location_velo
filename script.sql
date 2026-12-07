@@ -11,10 +11,14 @@ CREATE TABLE `users`(
    `firstname` VARCHAR(255) NOT NULL,
    `lastname` VARCHAR(255) NOT NULL,
    `login` INT NOT NULL,
-   `password` VARCHAR(80),
+   `password` VARCHAR(255),
    PRIMARY KEY(`user_id`),
    UNIQUE(`login`)
 );
+
+-- Commande qui attribue le rôle employee aux utilisateurs déjà présents
+ALTER TABLE users
+ADD role ENUM('admin', 'employee') NOT NULL DEFAULT 'employee';
 
 CREATE TABLE `bikes`(
    `bike_id` INT AUTO_INCREMENT,
