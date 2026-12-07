@@ -14,4 +14,12 @@ class Controller
 
         require_once __DIR__ . '/../Views/layout.php';
     }
+
+    protected function checkLogin(): void
+    {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: index.php?page=login');
+            exit;
+        }
+    }
 }
