@@ -23,15 +23,15 @@ class AuthController extends Controller
                 $user = $usersRepository->findByLogin((int) $login);
 
                 // password_verify() permet de contrôler le mot de passe au moment de la connexion
-                if ($user !== null && password_verify($password, $user->getPassword()))
-                    {
-                        $_SESSION['user_id'] = $user->getUserId();
-                        $_SESSION['login'] = $user->getLogin();
+                if ($user !== null && password_verify($password, $user->getPassword())) {
+                    $_SESSION['user_id'] = $user->getUserId();
+                    $_SESSION['login'] = $user->getLogin();
 
-                        $success = "Connexion réussie !";
-                    } else {
-                        $error = 'Login ou mot de passe incorrect.';
-                    }
+                    header('Location: index.php');
+                    exit;
+                } else {
+                    $error = 'Login ou mot de passe incorrect.';
+                }
             } else {
                 $error = 'Login ou mot de passe incorrect.';
             }
@@ -41,5 +41,14 @@ class AuthController extends Controller
             'error' => $error,
             'success' => $success
         ]);
+    }
+
+    public function logout(): void
+    {
+        session_unset(); // supprime les variables de session.
+        session_destroy(); // détruit la session.
+
+        header('Location: index.php?page=login');
+        exit;
     }
 }

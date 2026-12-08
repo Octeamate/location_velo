@@ -21,6 +21,7 @@ $authController = new AuthController();
 match ($page) {
     'index' => $homeController->index(),
     'login' => $authController->login(),
+    'logout' => $authController->logout(),
     'test' => print 'La deuxième route fonctionne !',
     default => page404()
 };
